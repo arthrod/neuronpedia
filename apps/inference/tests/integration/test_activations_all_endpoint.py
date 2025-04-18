@@ -37,7 +37,7 @@ def test_activations_all_endpoint(running_server, logger):
         "sort_indexes": [],
     }
 
-    response = requests.post(url, json=payload)
+    response = requests.post(url, json=payload, timeout=60)
 
     # Print logs if the test fails
     if response.status_code != 200:
@@ -98,7 +98,7 @@ def test_activations_all_endpoint_with_feature_filter(running_server, logger):
         "feature_filter": [9038, 13338],  # Filter for first 5 features
     }
 
-    response = requests.post(url, json=payload)
+    response = requests.post(url, json=payload, timeout=60)
     assert (
         response.status_code == 200
     ), f"Expected status code 200, but got {response.status_code}"
@@ -129,7 +129,7 @@ def test_top_k_by_decoder_cosine_similarity(running_server, logger):
         "k": 5,
     }
 
-    response = requests.post(url, json=payload)
+    response = requests.post(url, json=payload, timeout=60)
     assert (
         response.status_code == 200
     ), f"Expected status code 200, but got {response.status_code}"
@@ -205,7 +205,7 @@ def test_ordinary_dfa(parameterized_running_server, parameterized_config, logger
         "num_results": 5,  # Limit to top 5 activations for brevity
     }
 
-    response = requests.post(url, json=payload)
+    response = requests.post(url, json=payload, timeout=60)
 
     try:
         data = response.json()
@@ -260,7 +260,7 @@ def test_gqa_dfa(parameterized_running_server, parameterized_config, logger):
         f"Sending request to {url} with payload: {json.dumps(payload, indent=2)}"
     )
 
-    response = requests.post(url, json=payload)
+    response = requests.post(url, json=payload, timeout=60)
 
     try:
         data = response.json()

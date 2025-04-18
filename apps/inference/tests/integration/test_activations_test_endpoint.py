@@ -33,7 +33,7 @@ def test_activations_test_endpoint(running_server, logger):
         "secret": "secret",
     }
 
-    response = requests.post(url, json=payload)
+    response = requests.post(url, json=payload, timeout=60)
 
     # Print logs if the test fails
     if response.status_code != 200:
@@ -97,7 +97,7 @@ def test_activations_test_with_dfa(
         f"Sending request to {url} with payload: {json.dumps(payload, indent=2)}"
     )
 
-    response = requests.post(url, json=payload)
+    response = requests.post(url, json=payload, timeout=60)
 
     try:
         data = response.json()
@@ -149,7 +149,7 @@ def test_activations_test_with_gqa(
         f"Sending request to {url} with payload: {json.dumps(payload, indent=2)}"
     )
 
-    response = requests.post(url, json=payload)
+    response = requests.post(url, json=payload, timeout=60)
 
     try:
         data = response.json()
