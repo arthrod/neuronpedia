@@ -13,6 +13,7 @@ import argparse
 import json
 import os
 import subprocess
+from security import safe_command
 
 
 def parse_args():
@@ -170,7 +171,7 @@ def main():
         if args.reload_dir:
             uvicorn_args.extend(["--reload-dir", args.reload_dir])
 
-    subprocess.run(uvicorn_args)
+    safe_command.run(subprocess.run, uvicorn_args)
 
 
 if __name__ == "__main__":
