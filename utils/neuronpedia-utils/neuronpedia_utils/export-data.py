@@ -625,7 +625,7 @@ def compress_files(model_id, source, OUTPUT_PATH_BASE):
 def get_all_releases():
     import requests
 
-    response = requests.post("https://neuronpedia.org/api/global")
+    response = requests.post("https://neuronpedia.org/api/global", timeout=60)
     return response.json()["releases"]
 
 

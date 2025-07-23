@@ -33,7 +33,7 @@ def test_running_server(running_server, logger):
         "sort_indexes": [],
     }
 
-    response = requests.post(url, json=payload)
+    response = requests.post(url, json=payload, timeout=60)
     assert response.status_code == 200
     data = response.json()
     assert "activations" in data
@@ -62,7 +62,7 @@ def test_activations_topk_by_token(running_server, logger):
         "k": 5,  # You can adjust this value to test different k
     }
 
-    response = requests.post(url, json=payload)
+    response = requests.post(url, json=payload, timeout=60)
     assert (
         response.status_code == 200
     ), f"Expected status code 200, but got {response.status_code}"

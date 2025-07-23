@@ -77,7 +77,7 @@ class NPRequest:
             url,
             headers=headers,
             **kwargs,
-        )
+        timeout=60)
 
         if response.status_code == 401:
             raise NPUnauthorizedError("Unauthorized. Please check your NEURONPEDIA_API_KEY environment variable.")

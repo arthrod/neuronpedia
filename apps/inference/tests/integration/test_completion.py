@@ -38,7 +38,7 @@ def test_completion_endpoint_steered(running_server, logger):
 
     for i in range(num_requests):
         start_time = time.time()
-        response = requests.post(url, json=payload)
+        response = requests.post(url, json=payload, timeout=60)
         end_time = time.time()
 
         assert (
@@ -82,7 +82,7 @@ def test_completion_endpoint_errors_invalid_request_data(running_server):
 
     # Test missing required fields
     incomplete_payload = {"prompt": TEST_PROMPT, "secret": "secret"}
-    response = requests.post(url, json=incomplete_payload)
+    response = requests.post(url, json=incomplete_payload, timeout=60)
     assert response.status_code == 200
     assert response.json()["error"] == "Invalid request data"
 
@@ -104,7 +104,7 @@ def test_completion_endpoint_errors_invalid_secret(running_server):
         "freq_penalty": 0.0,
         "seed": 42,
     }
-    response = requests.post(url, json=invalid_secret_payload)
+    response = requests.post(url, json=invalid_secret_payload, timeout=60)
     assert response.status_code == 200
     assert response.json()["error"] == "Forbidden"
 
@@ -127,7 +127,7 @@ def test_completion_endpoint_errors_unsupported_model(running_server):
         "freq_penalty": 0.0,
         "seed": 42,
     }
-    response = requests.post(url, json=unsupported_model_payload)
+    response = requests.post(url, json=unsupported_model_payload, timeout=60)
     assert response.status_code == 200
     assert response.json()["error"] == "Unsupported model"
 
@@ -152,7 +152,7 @@ def test_completion_endpoint_errors_unsupported_completion_type(
         "freq_penalty": 0.0,
         "seed": 42,
     }
-    response = requests.post(url, json=invalid_type_payload)
+    response = requests.post(url, json=invalid_type_payload, timeout=60)
     assert response.status_code == 200
     assert response.json()["error"] == "Invalid completion type: INVALID_TYPE"
 
@@ -179,7 +179,7 @@ def test_completion_endpoint_feature_processing(running_server):
         "seed": 42,
     }
 
-    response = requests.post(url, json=payload)
+    response = requests.post(url, json=payload, timeout=60)
     assert response.status_code == 200
     data = response.json()
     assert "STEERED" in data
@@ -203,7 +203,7 @@ def test_completion_endpoint_steered_default(running_server):
         "seed": 42,
     }
 
-    response = requests.post(url, json=payload)
+    response = requests.post(url, json=payload, timeout=60)
     assert response.status_code == 200
     data = response.json()
     assert "DEFAULT" in data and "STEERED" in data
@@ -236,8 +236,8 @@ def test_completion_endpoint_temperature_effect(running_server):
     payload_high_temp = payload_base.copy()
     payload_high_temp["temperature"] = 1.5
 
-    response_low = requests.post(url, json=payload_low_temp)
-    response_high = requests.post(url, json=payload_high_temp)
+    response_low = requests.post(url, json=payload_low_temp, timeout=60)
+    response_high = requests.post(url, json=payload_high_temp, timeout=60)
 
     assert response_low.status_code == 200 and response_high.status_code == 200
     data_low = response_low.json()
@@ -264,8 +264,8 @@ def test_completion_endpoint_seed_consistency(running_server):
         "seed": 42,
     }
 
-    response1 = requests.post(url, json=payload)
-    response2 = requests.post(url, json=payload)
+    response1 = requests.post(url, json=payload, timeout=60)
+    response2 = requests.post(url, json=payload, timeout=60)
 
     assert response1.status_code == 200 and response2.status_code == 200
     data1 = response1.json()
@@ -297,7 +297,7 @@ def test_completion_endpoint_long_input(running_server):
         "seed": 42,
     }
 
-    response = requests.post(url, json=payload)
+    response = requests.post(url, json=payload, timeout=60)
     assert response.status_code == 200
     data = response.json()
     assert "error" in data
@@ -357,17 +357,17 @@ def test_completion_endpoint_steering_methods(running_server):
     # Test simple additive steering
     simple_payload = base_payload.copy()
     simple_payload["steering_method"] = "simple_additive"
-    response_simple = requests.post(url, json=simple_payload)
+    response_simple = requests.post(url, json=simple_payload, timeout=60)
 
     # Test orthogonal decomposition steering
     orthogonal_payload = base_payload.copy()
     orthogonal_payload["steering_method"] = "orthogonal_decomp"
-    response_orthogonal = requests.post(url, json=orthogonal_payload)
+    response_orthogonal = requests.post(url, json=orthogonal_payload, timeout=60)
 
     # Test invalid steering method
     invalid_payload = base_payload.copy()
     invalid_payload["steering_method"] = "invalid_method"
-    response_invalid = requests.post(url, json=invalid_payload)
+    response_invalid = requests.post(url, json=invalid_payload, timeout=60)
 
     assert response_simple.status_code == 200
     assert response_orthogonal.status_code == 200
@@ -405,12 +405,12 @@ def test_completion_endpoint_normalization(running_server):
     # Test with normalization enabled
     normalized_payload = base_payload.copy()
     normalized_payload["normalize_steering"] = True
-    response_normalized = requests.post(url, json=normalized_payload)
+    response_normalized = requests.post(url, json=normalized_payload, timeout=60)
 
     # Test with normalization disabled
     unnormalized_payload = base_payload.copy()
     unnormalized_payload["normalize_steering"] = False
-    response_unnormalized = requests.post(url, json=unnormalized_payload)
+    response_unnormalized = requests.post(url, json=unnormalized_payload, timeout=60)
 
     assert response_normalized.status_code == 200
     assert response_unnormalized.status_code == 200
@@ -455,8 +455,8 @@ def test_completion_endpoint_vectors_input(running_server):
         }
     ]
 
-    response_valid = requests.post(url, json=vector_payload)
-    response_invalid = requests.post(url, json=invalid_vector_payload)
+    response_valid = requests.post(url, json=vector_payload, timeout=60)
+    response_invalid = requests.post(url, json=invalid_vector_payload, timeout=60)
 
     assert response_valid.status_code == 200
     assert response_invalid.status_code == 200
