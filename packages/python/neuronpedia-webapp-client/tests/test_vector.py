@@ -1,8 +1,8 @@
-import random
 import pytest
 from neuronpedia.np_vector import NPVector
 from neuronpedia.requests.vector_request import VectorRequest
 from neuronpedia.sample_data import GPT2_SMALL_RES_JB_JEDI_VECTOR
+import secrets
 
 
 class TestNewVectorRequest:
@@ -11,7 +11,7 @@ class TestNewVectorRequest:
         return VectorRequest()
 
     def test_new_and_deletevector(self, vector_request):
-        label = "Jedi " + str(random.randint(0, 1000000))
+        label = "Jedi " + str(secrets.SystemRandom().randint(0, 1000000))
         model_id = "gpt2-small"
         layer_num = 0
         hook_type = "hook_resid_pre"
@@ -43,7 +43,7 @@ class TestNewVectorRequest:
     def test_get_owned(self, vector_request):
 
         # make a test vector
-        label = "Jedi " + str(random.randint(0, 1000000))
+        label = "Jedi " + str(secrets.SystemRandom().randint(0, 1000000))
         model_id = "gpt2-small"
         layer_num = 0
         hook_type = "hook_resid_pre"
