@@ -15,7 +15,7 @@ tiny-dashboard = "^0.2.1"
 
 [tool.poetry.group.dev.dependencies]
 ipykernel = "^6.29.5"
-pytest = "^8.0.0"
+pytest = "^9.0.3"
 
 [build-system]
 requires = ["poetry-core"]
