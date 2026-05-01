@@ -39,9 +39,9 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.27.0",
     "@apidevtools/json-schema-ref-parser": "^11.1.2",
-    "@aws-sdk/client-s3": "^3.741.0",
-    "@aws-sdk/client-sesv2": "^3.425.0",
-    "@aws-sdk/credential-provider-node": "^3.741.0",
+    "@aws-sdk/client-s3": "^3.1040.0",
+    "@aws-sdk/client-sesv2": "^3.1040.0",
+    "@aws-sdk/credential-provider-node": "^3.972.38",
     "@google/generative-ai": "^0.17.1",
     "@mdx-js/loader": "^3.1.0",
     "@mdx-js/react": "^3.1.0",
