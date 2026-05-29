@@ -1,4 +1,3 @@
-import random
 from circuitsvis.activations import text_neuron_activations
 from einops import rearrange
 import torch as t
@@ -6,6 +5,7 @@ from collections import namedtuple
 import umap
 import pandas as pd
 import plotly.express as px
+import secrets
 
 
 def feature_effect(
@@ -103,7 +103,7 @@ def examine_dimension(
             return [_list_decode(y) for y in x]
 
     if dim_idx is None:
-        dim_idx = random.randint(0, activations.shape[-1] - 1)
+        dim_idx = secrets.SystemRandom().randint(0, activations.shape[-1] - 1)
 
     inputs = buffer.tokenized_batch(batch_size=n_inputs)
 
