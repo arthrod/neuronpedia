@@ -198,7 +198,7 @@
     "jsdom": "^26.0.0",
     "knip": "^5.42.0",
     "openapi-typescript": "^7.5.2",
-    "postcss": "^8.4.24",
+    "postcss": "^8.5.18",
     "prettier": "^3.5.3",
     "prettier-plugin-organize-imports": "^4.1.0",
     "prettier-plugin-tailwindcss": "^0.6.11",
